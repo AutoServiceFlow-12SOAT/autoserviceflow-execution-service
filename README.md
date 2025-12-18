@@ -114,16 +114,27 @@ autoserviceflow-execution-service/
 
 ## 🚀 Como Executar
 
-### Pré-requisitos
+### Opção 1: Script Automático (Recomendado) ✨
 
+Clone o repositório [autoserviceflow-docs](https://github.com/AutoServiceFlow-12SOAT/autoserviceflow-docs) e execute:
+
+```bash
+./scripts/run-all.sh
+```
+
+Este script sobe toda a infraestrutura e todos os microsserviços automaticamente!
+
+### Opção 2: Manual
+
+#### Pré-requisitos
 - .NET 9.0 SDK
 - Docker (para PostgreSQL, Redis e RabbitMQ)
 
-### Ambiente Local
+#### Passos
 
 ```bash
-# 1. Subir infraestrutura
-docker-compose up -d
+# 1. Subir infraestrutura (da pasta docs)
+docker-compose -f docker-compose.infra.yml up -d
 
 # 2. Rodar as migrations
 dotnet ef database update -p src/AutoServiceFlow.Execution.Infrastructure -s src/AutoServiceFlow.Execution.Api
