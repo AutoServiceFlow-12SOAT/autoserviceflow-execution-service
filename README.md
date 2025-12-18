@@ -1,39 +1,72 @@
 # 🔧 AutoServiceFlow - Execution Service
 
 > **Microsserviço de Execução de Serviços**  
-> Tech Challenge FIAP - Fase 4
+> Tech Challenge FIAP - Fase 4 | Pós-Tech Software Architecture
 
 ## 📋 Descrição
 
-O **Execution Service** é o microsserviço responsável pela execução operacional dos serviços automotivos. Gerencia a fila de trabalho, técnicos, estações de trabalho e o acompanhamento de cada execução.
+O **Execution Service** é o microsserviço responsável pela execução operacional dos serviços automotivos. Gerencia a **fila de trabalho** (Redis), técnicos, estações de trabalho e o acompanhamento em tempo real de cada execução.
 
 ## 🏗️ Arquitetura
 
-O projeto segue os princípios de **Clean Architecture** com as seguintes camadas:
+O projeto segue os princípios de **Clean Architecture**:
 
+```mermaid
+graph TB
+    subgraph "API Layer"
+        A[Endpoints]
+        B[Middlewares]
+        C[Exception Handlers]
+    end
+    
+    subgraph "Application Layer"
+        D[Use Cases]
+        E[Handlers]
+        F[Validators]
+    end
+    
+    subgraph "Domain Layer"
+        G[Entities]
+        H[Value Objects]
+        I[Projections]
+    end
+    
+    subgraph "Infrastructure Layer"
+        J[EF Core Repositories]
+        K[Redis Queue Service]
+        L[Messaging]
+    end
+    
+    A --> D
+    D --> G
+    G --> J
+    G --> K
+    L --> M[RabbitMQ]
+    K --> N[Redis]
 ```
-┌─────────────────────────────────────────────────────┐
-│                    API Layer                        │
-│  (Endpoints, Middlewares, Exception Handlers)       │
-└─────────────────────────────────────────────────────┘
-                         │
-                         ▼
-┌─────────────────────────────────────────────────────┐
-│              Application Layer                       │
-│  (Use Cases, Handlers, Validators)                  │
-└─────────────────────────────────────────────────────┘
-                         │
-                         ▼
-┌─────────────────────────────────────────────────────┐
-│                Domain Layer                          │
-│  (Entities, Value Objects, Enums)                   │
-└─────────────────────────────────────────────────────┘
-                         │
-                         ▼
-┌─────────────────────────────────────────────────────┐
-│            Infrastructure Layer                      │
-│  (EF Core Repositories, Redis Queue Service)        │
-└─────────────────────────────────────────────────────┘
+
+## 🔄 Saga Pattern - Fluxo de Eventos
+
+Este serviço participa da **Saga Coreografada** como executor final:
+
+```mermaid
+sequenceDiagram
+    participant B as Billing Service
+    participant E as Execution Service
+    participant OS as OS Service
+    participant R as Redis Queue
+    
+    B->>E: BudgetApprovedEvent
+    Note over E: Cria Execução
+    E->>R: Adiciona à fila
+    E->>OS: ExecutionStartedEvent
+    
+    Note over E: Técnico inicia trabalho
+    E->>R: Remove da fila
+    
+    Note over E: Trabalho concluído
+    E->>OS: ExecutionCompletedEvent
+    Note over OS: Status: Finalized
 ```
 
 ## 🛠️ Tecnologias
@@ -43,11 +76,11 @@ O projeto segue os princípios de **Clean Architecture** com as seguintes camada
 | .NET | 9.0 | Framework principal |
 | Entity Framework Core | 9.0 | ORM para PostgreSQL |
 | PostgreSQL | 16+ | Banco de dados relacional |
-| Redis | 7+ | Fila de execução (NoSQL) |
+| Redis | 7+ | Fila de execução (Sorted Set) |
 | StackExchange.Redis | 2.x | Client Redis para .NET |
 | MediatR | 12.x | Padrão Mediator (CQRS) |
-| FluentValidation | 11.x | Validação de DTOs |
-| Swagger/OpenAPI | 6.x | Documentação da API |
+| MassTransit | 8.x | Message Broker abstraction |
+| RabbitMQ | 3.x | Message Broker |
 
 ## 📁 Estrutura do Projeto
 
@@ -55,54 +88,28 @@ O projeto segue os princípios de **Clean Architecture** com as seguintes camada
 autoserviceflow-execution-service/
 ├── src/
 │   ├── AutoServiceFlow.Execution.Api/        # API Layer
-│   │   ├── Configurations/                   # Extensões de configuração
 │   │   ├── Endpoints/                        # Minimal APIs
 │   │   │   ├── Executions/                   # Endpoints de execução
 │   │   │   ├── Queue/                        # Endpoints da fila
 │   │   │   ├── Technicians/                  # Endpoints de técnicos
 │   │   │   └── Workstations/                 # Endpoints de estações
-│   │   ├── ExceptionHandlers/               # Tratamento global de erros
-│   │   └── Program.cs                       # Entry point
+│   │   └── Program.cs                        # Entry point
 │   │
 │   ├── AutoServiceFlow.Execution.Application/ # Application Layer
-│   │   ├── Behaviors/                        # MediatR Behaviors
-│   │   ├── Common/                           # Result, PagedResult
-│   │   └── UseCases/                         # Commands/Queries Handlers
-│   │       ├── Executions/                   # Use cases de execução
-│   │       ├── Queue/                        # Use cases da fila
-│   │       ├── Technicians/                  # Use cases de técnicos
-│   │       └── Workstations/                 # Use cases de estações
+│   │   └── UseCases/                          # Commands/Queries Handlers
 │   │
-│   ├── AutoServiceFlow.Execution.Application.Contracts/ # DTOs
-│   │   └── DTOs/
-│   │       ├── Executions/                   # DTOs de execução
-│   │       ├── Queue/                        # DTOs da fila
-│   │       ├── Technicians/                  # DTOs de técnicos
-│   │       └── Workstations/                 # DTOs de estações
-│   │
-│   ├── AutoServiceFlow.Execution.Domain/     # Domain Layer
-│   │   ├── Entities/
-│   │   │   ├── ExecutionEntities/           # ServiceExecution
-│   │   │   ├── TechnicianEntities/          # Technician
-│   │   │   └── WorkstationEntities/         # Workstation
-│   │   ├── ValueObjects/                     # Name, Specialty, etc.
-│   │   ├── Enums/                            # ExecutionStatus, etc.
-│   │   ├── Projections/                      # Snapshots para leitura
-│   │   └── Interfaces/                       # Contratos de repositórios
+│   ├── AutoServiceFlow.Execution.Domain/      # Domain Layer
+│   │   ├── Entities/                          # Execution, Technician, Workstation
+│   │   ├── Projections/                       # Snapshots para leitura
+│   │   └── Interfaces/                        # Contratos
 │   │
 │   └── AutoServiceFlow.Execution.Infrastructure/ # Infrastructure Layer
-│       ├── Persistence/
-│       │   └── EFCore/                       # Repositories, Context
-│       ├── Services/                         # RedisExecutionQueueService
-│       └── Migrations/                       # Migrations do EF Core
+│       ├── Persistence/EFCore/                # Repositories
+│       ├── Services/                          # RedisExecutionQueueService
+│       └── Messaging/                         # Consumers RabbitMQ
 │
-├── tests/
-│   └── AutoServiceFlow.Execution.Tests/      # Testes unitários e integração
-│
-├── k8s/                                      # Manifests Kubernetes
-├── Dockerfile                                # Build da imagem
-├── docker-compose.yml                        # Ambiente local
-└── AutoServiceFlow.Execution.sln             # Solution file
+└── tests/
+    └── AutoServiceFlow.Execution.Tests/       # Testes unitários e integração
 ```
 
 ## 🚀 Como Executar
@@ -110,13 +117,12 @@ autoserviceflow-execution-service/
 ### Pré-requisitos
 
 - .NET 9.0 SDK
-- Docker (para PostgreSQL e Redis)
-- Visual Studio 2022 / VS Code / Rider
+- Docker (para PostgreSQL, Redis e RabbitMQ)
 
 ### Ambiente Local
 
 ```bash
-# 1. Subir PostgreSQL e Redis
+# 1. Subir infraestrutura
 docker-compose up -d
 
 # 2. Rodar as migrations
@@ -126,11 +132,7 @@ dotnet ef database update -p src/AutoServiceFlow.Execution.Infrastructure -s src
 dotnet run --project src/AutoServiceFlow.Execution.Api
 ```
 
-A API estará disponível em: `https://localhost:5003`
-
-### Swagger
-
-Acesse a documentação interativa em: `https://localhost:5003/swagger`
+A API estará disponível em: `http://localhost:5047`
 
 ## 📡 Endpoints
 
@@ -140,10 +142,9 @@ Acesse a documentação interativa em: `https://localhost:5003/swagger`
 |--------|----------|-----------|
 | GET | `/api/executions` | Listar execuções (paginado) |
 | GET | `/api/executions/{id}` | Buscar execução por ID |
-| POST | `/api/executions/diagnosis` | Iniciar diagnóstico |
-| PATCH | `/api/executions/{id}/assign` | Atribuir técnico/estação |
-| PATCH | `/api/executions/{id}/progress` | Atualizar progresso |
+| POST | `/api/executions/{id}/start-repair` | Iniciar reparo |
 | POST | `/api/executions/{id}/complete` | Finalizar execução |
+| POST | `/api/executions/{id}/fail` | Falhar execução |
 
 ### Fila de Trabalho (`/api/queue`)
 
@@ -157,25 +158,126 @@ Acesse a documentação interativa em: `https://localhost:5003/swagger`
 
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
-| GET | `/api/technicians` | Listar técnicos (paginado) |
-| GET | `/api/technicians/{id}` | Buscar técnico por ID |
-| GET | `/api/technicians/available` | Listar técnicos disponíveis |
-| POST | `/api/technicians` | Cadastrar novo técnico |
+| GET | `/api/technicians` | Listar técnicos |
+| GET | `/api/technicians/available` | Listar disponíveis |
+| POST | `/api/technicians` | Cadastrar técnico |
 | PATCH | `/api/technicians/{id}/status` | Atualizar status |
 
 ### Estações de Trabalho (`/api/workstations`)
 
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
-| GET | `/api/workstations` | Listar estações (paginado) |
-| GET | `/api/workstations/{id}` | Buscar estação por ID |
-| GET | `/api/workstations/available` | Listar estações disponíveis |
-| POST | `/api/workstations` | Cadastrar nova estação |
+| GET | `/api/workstations` | Listar estações |
+| GET | `/api/workstations/available` | Listar disponíveis |
+| POST | `/api/workstations` | Cadastrar estação |
 | PATCH | `/api/workstations/{id}/status` | Atualizar status |
 
-## 🧪 Testes
+## 📊 Diagrama de Entidades
 
-### Executar Testes
+```mermaid
+erDiagram
+    EXECUTION ||--o| TECHNICIAN : assigned_to
+    EXECUTION ||--o| WORKSTATION : uses
+    
+    EXECUTION {
+        guid Id PK
+        string Code
+        guid OrderId
+        string ClientName
+        string VehicleDescription
+        enum Status
+        int CurrentStep
+        int TotalSteps
+        int ProgressPercentage
+        guid TechnicianId FK
+        guid WorkstationId FK
+        datetime StartedAt
+        datetime CompletedAt
+    }
+    
+    TECHNICIAN {
+        guid Id PK
+        string Name
+        string Specialty
+        enum Status
+        bool IsAvailable
+    }
+    
+    WORKSTATION {
+        guid Id PK
+        string Name
+        string Type
+        enum Status
+        bool IsAvailable
+    }
+```
+
+## 📈 Fluxo de Execução
+
+```mermaid
+stateDiagram-v2
+    [*] --> Queued: Adicionado à fila
+    Queued --> Assigned: Recursos atribuídos
+    Assigned --> InProgress: Início do trabalho
+    InProgress --> Completed: Trabalho finalizado
+    InProgress --> Paused: Pausa temporária
+    Paused --> InProgress: Retomada
+    
+    Queued --> Cancelled: Cancelamento
+    Assigned --> Cancelled: Cancelamento
+    InProgress --> Failed: Erro/Falha
+```
+
+## 🔴 Redis - Fila de Execução
+
+A fila é implementada como **Sorted Set** no Redis:
+
+```mermaid
+graph LR
+    subgraph "Redis Sorted Set"
+        A["execution:queue"]
+    end
+    
+    subgraph "Itens na Fila"
+        B["OS-001 (score: 1702000000)"]
+        C["OS-002 (score: 1702000100)"]
+        D["OS-003 (score: 1702000200)"]
+    end
+    
+    A --> B
+    A --> C
+    A --> D
+    
+    E[ZADD] --> A
+    F[ZPOPMIN] --> A
+    G[ZRANGE] --> A
+```
+
+**Operações:**
+- `ZADD` - Adicionar à fila com score (timestamp)
+- `ZPOPMIN` - Remover próximo (FIFO)
+- `ZRANGE` - Listar fila ordenada
+- `ZCARD` - Contar itens
+
+## 📨 Eventos do Saga
+
+### Eventos Publicados
+
+| Evento | Quando |
+|--------|--------|
+| `ExecutionStartedEvent` | Execução iniciada |
+| `ExecutionCompletedEvent` | Execução finalizada |
+| `ExecutionFailedEvent` | Execução falhou (compensação) |
+
+### Eventos Consumidos
+
+| Evento | Ação |
+|--------|------|
+| `BudgetApprovedEvent` | Cria execução + Adiciona à fila |
+| `PaymentConfirmedEvent` | Cria execução (se não existe) |
+| `OrderCancelledEvent` | Cancela execução pendente |
+
+## 🧪 Testes
 
 ```bash
 # Rodar todos os testes
@@ -192,153 +294,47 @@ dotnet test --filter "Category=Integration"
 
 | Métrica | Valor |
 |---------|-------|
-| **Cobertura Total** | 96.8% ✅ |
-| **Testes Unitários** | 269 |
-| **Testes de Integração** | 12 (com Testcontainers.Redis) |
-
-### Tipos de Testes
-
-- **Unitários**: Entidades, Value Objects, Handlers, Validators
-- **Integração**: Endpoints + `RedisExecutionQueueService` com `Testcontainers.Redis`
+| **Cobertura Total** | 91.3% ✅ |
+| **Testes** | 290 |
 
 ## 🔧 Configuração
 
 ### Variáveis de Ambiente
 
-| Variável | Descrição | Padrão |
-|----------|-----------|--------|
-| `ConnectionStrings__DefaultConnection` | String de conexão PostgreSQL | - |
-| `ConnectionStrings__Redis` | String de conexão Redis | - |
-| `ASPNETCORE_ENVIRONMENT` | Ambiente | Development |
+| Variável | Descrição |
+|----------|-----------|
+| `ConnectionStrings__DefaultConnection` | PostgreSQL |
+| `ConnectionStrings__Redis` | Redis |
+| `RabbitMQ__Host` | Host do RabbitMQ |
 
 ### appsettings.json
 
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=autoserviceflow_execution;Username=postgres;Password=postgres",
+    "DefaultConnection": "Host=localhost;Port=5432;Database=autoserviceflow_execution;...",
     "Redis": "localhost:6379"
-  },
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information"
-    }
   }
 }
 ```
 
 ## 🐳 Docker
 
-### Build da Imagem
-
 ```bash
 docker build -t autoserviceflow-execution-service .
+docker run -p 5047:8080 autoserviceflow-execution-service
 ```
 
-### Executar Container
-
-```bash
-docker run -p 5003:8080 \
-  -e ConnectionStrings__DefaultConnection="Host=host.docker.internal;..." \
-  -e ConnectionStrings__Redis="host.docker.internal:6379" \
-  autoserviceflow-execution-service
-```
-
-## 📊 Diagrama de Entidades
+## 📈 Health Checks
 
 ```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                           ServiceExecution                                    │
-│                                                                               │
-│  - Id (Guid)                                                                 │
-│  - Code (ExecutionCode)                                                      │
-│  - OrderId (Guid)                                                            │
-│  - ClientName (string)                                                       │
-│  - VehicleDescription (string)                                               │
-│  - Status (ExecutionStatus)                                                  │
-│  - CurrentStep (int)                                                         │
-│  - TotalSteps (int)                                                          │
-│  - ProgressPercentage (int)                                                  │
-│  - TechnicianId (Guid?)  ─────────────────▶ ┌─────────────────────────────┐  │
-│  - WorkstationId (Guid?) ─────────────────▶ │        Technician           │  │
-│  - StartedAt                               │  - Id                        │  │
-│  - CompletedAt                             │  - Name                      │  │
-│                                            │  - Specialty                 │  │
-│                                            │  - Status                    │  │
-│                                            │  - IsAvailable               │  │
-│                                            └─────────────────────────────┘  │
-│                                                                              │
-│                                            ┌─────────────────────────────┐  │
-│                                            │       Workstation           │  │
-│                                            │  - Id                       │  │
-│                                            │  - Name                     │  │
-│                                            │  - Type                     │  │
-│                                            │  - Status                   │  │
-│                                            │  - IsAvailable              │  │
-│                                            └─────────────────────────────┘  │
-└──────────────────────────────────────────────────────────────────────────────┘
-
-                                    ┌───────────────────────────────────┐
-                                    │         Redis Queue               │
-                                    │                                   │
-                                    │  execution:queue (Sorted Set)     │
-                                    │  ┌─────┬─────┬─────┬─────┐       │
-                                    │  │ OS1 │ OS2 │ OS3 │ ... │       │
-                                    │  └─────┴─────┴─────┴─────┘       │
-                                    │                                   │
-                                    │  Priorizado por:                  │
-                                    │  - Data de entrada                │
-                                    │  - Urgência                       │
-                                    └───────────────────────────────────┘
+GET /health          # Health check geral
+GET /health/ready    # Readiness (PostgreSQL + Redis + RabbitMQ)
+GET /health/live     # Liveness
 ```
-
-## 📈 Fluxo de Execução
-
-```
-┌──────────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│   Receber    │────▶│  Atribuir    │────▶│   Executar   │────▶│   Finalizar  │
-│    na Fila   │     │  Recursos    │     │   Serviço    │     │   Execução   │
-│              │     │              │     │              │     │              │
-│  Queued      │     │  Assigned    │     │  InProgress  │     │  Completed   │
-└──────────────┘     └──────────────┘     └──────────────┘     └──────────────┘
-       │                                          │
-       │                                          ▼
-       │                                   ┌──────────────┐
-       │                                   │  Pausar/     │
-       │                                   │  Cancelar    │
-       │                                   │              │
-       │                                   │  Paused/     │
-       │                                   │  Cancelled   │
-       └──────────────────────────────────▶└──────────────┘
-```
-
-## 🔴 Redis - Fila de Execução
-
-O Redis é utilizado para gerenciar a fila de execução com os seguintes recursos:
-
-```
-# Estrutura da fila (Sorted Set)
-ZADD execution:queue <score> <execution_id>
-
-# Score baseado em:
-# - Timestamp de entrada (menor = mais antigo = maior prioridade)
-# - Multiplicador de urgência
-
-# Operações principais:
-ZADD   - Adicionar à fila
-ZRANGE - Listar fila (ordenada)
-ZPOPMIN - Remover próximo (FIFO com prioridade)
-ZREM   - Remover específico
-ZCARD  - Contar itens na fila
-```
-
-## 📝 Licença
-
-Este projeto faz parte do Tech Challenge FIAP - Pós-Tech Software Architecture.
 
 ---
 
 **Autor:** Rafael Henrique Barbosa Pereira (RM366243)  
 **Instituição:** FIAP - Pós-Tech Software Architecture  
 **Fase:** 4 - Arquitetura de Microsserviços
-
