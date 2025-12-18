@@ -1,8 +1,0 @@
-{
-  "AutoServiceFlow.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/rabpereira\/Documents\/FIAP\/fase4\/autoserviceflow\/autoserviceflow-contracts\/src\/AutoServiceFlow.Contracts",
-  "AutoServiceFlow.Execution.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/rabpereira\/Documents\/FIAP\/fase4\/autoserviceflow\/autoserviceflow-execution-service\/src\/AutoServiceFlow.Execution.Api",
-  "AutoServiceFlow.Execution.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/rabpereira\/Documents\/FIAP\/fase4\/autoserviceflow\/autoserviceflow-execution-service\/src\/AutoServiceFlow.Execution.Application.Contracts",
-  "AutoServiceFlow.Execution.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/rabpereira\/Documents\/FIAP\/fase4\/autoserviceflow\/autoserviceflow-execution-service\/src\/AutoServiceFlow.Execution.Application",
-  "AutoServiceFlow.Execution.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/rabpereira\/Documents\/FIAP\/fase4\/autoserviceflow\/autoserviceflow-execution-service\/src\/AutoServiceFlow.Execution.Domain",
-  "AutoServiceFlow.Execution.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/rabpereira\/Documents\/FIAP\/fase4\/autoserviceflow\/autoserviceflow-execution-service\/src\/AutoServiceFlow.Execution.Infrastructure"
-}
