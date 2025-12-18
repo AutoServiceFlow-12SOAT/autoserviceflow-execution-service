@@ -160,3 +160,4 @@
 /Users/rabpereira/Documents/FIAP/fase4/autoserviceflow/autoserviceflow-execution-service/src/AutoServiceFlow.Execution.Api/bin/Debug/net9.0/HealthChecks.NpgSql.dll
 /Users/rabpereira/Documents/FIAP/fase4/autoserviceflow/autoserviceflow-execution-service/src/AutoServiceFlow.Execution.Api/bin/Debug/net9.0/HealthChecks.Rabbitmq.dll
 /Users/rabpereira/Documents/FIAP/fase4/autoserviceflow/autoserviceflow-execution-service/src/AutoServiceFlow.Execution.Api/bin/Debug/net9.0/HealthChecks.Redis.dll
+/Users/rabpereira/Documents/FIAP/fase4/autoserviceflow/autoserviceflow-execution-service/src/AutoServiceFlow.Execution.Api/obj/Debug/net9.0/AutoServiceFlow.Execution.Api.sourcelink.json
