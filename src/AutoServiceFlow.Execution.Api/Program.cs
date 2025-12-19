@@ -1,5 +1,6 @@
 using AutoServiceFlow.Execution.Api.Configurations;
 using AutoServiceFlow.Execution.Api.ExceptionHandlers;
+using AutoServiceFlow.Execution.Api.Services;
 using AutoServiceFlow.Execution.Application;
 using AutoServiceFlow.Execution.Infrastructure;
 using AutoServiceFlow.Execution.Infrastructure.Persistence.EFCore.Context;
@@ -10,6 +11,10 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddRateLimiting();
 builder.Services.AddSecurityServices();
+builder.Services.AddJwtAuthentication(builder.Configuration);
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
@@ -37,6 +42,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseExceptionHandler();
 app.UseSecurityMiddlewares(app.Environment);
+app.UseJwtAuthentication();
 app.UseRateLimiter();
 
 app.MapApiEndpoints();
