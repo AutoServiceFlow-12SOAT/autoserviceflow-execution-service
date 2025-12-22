@@ -4,11 +4,15 @@ using AutoServiceFlow.Execution.Api.Services;
 using AutoServiceFlow.Execution.Application;
 using AutoServiceFlow.Execution.Infrastructure;
 using AutoServiceFlow.Execution.Infrastructure.Persistence.EFCore.Context;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddSerilogLogging("execution-service");
+
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddOpenTelemetryObservability(builder.Configuration, "execution-service");
 builder.Services.AddRateLimiting();
 builder.Services.AddSecurityServices();
 builder.Services.AddJwtAuthentication(builder.Configuration);
@@ -41,6 +45,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseExceptionHandler();
+app.UseSerilogRequestLogging();
 app.UseSecurityMiddlewares(app.Environment);
 app.UseJwtAuthentication();
 app.UseRateLimiter();
