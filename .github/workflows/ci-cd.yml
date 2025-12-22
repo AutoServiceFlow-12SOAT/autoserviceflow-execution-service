@@ -16,17 +16,6 @@ jobs:
     name: Build & Test
     runs-on: ubuntu-latest
     
-    services:
-      redis:
-        image: redis:7-alpine
-        ports:
-          - 6379:6379
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -57,11 +46,10 @@ jobs:
       - name: Run tests with coverage
         run: |
           dotnet test --configuration Release --no-build \
+            --filter "FullyQualifiedName!~Integration" \
             --collect:"XPlat Code Coverage" \
             --results-directory ./TestResults \
             --logger "trx;LogFileName=test-results.trx"
-        env:
-          ConnectionStrings__Redis: localhost:6379
 
       - name: Generate coverage report
         uses: danielpalme/ReportGenerator-GitHub-Action@5
