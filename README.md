@@ -82,6 +82,29 @@ sequenceDiagram
 | MassTransit | 8.x | Message Broker abstraction |
 | RabbitMQ | 3.x | Message Broker |
 
+## 🔒 Isolamento de Banco de Dados
+
+> ⚠️ **Requisito:** "Nenhum serviço pode acessar diretamente o banco de outro serviço."
+
+Este serviço acessa **exclusivamente** seus próprios bancos (PostgreSQL `execution` + Redis). A comunicação com outros serviços (OS, Billing) é feita **apenas via RabbitMQ (eventos)**:
+
+```mermaid
+graph LR
+    EXEC[Execution Service] --> PG[(PostgreSQL<br/>execution)]
+    EXEC --> REDIS[(Redis<br/>queue)]
+    EXEC -.->|Eventos| RMQ[RabbitMQ]
+    
+    OS[OS Service] -.->|Eventos| RMQ
+    BILL[Billing Service] -.->|Eventos| RMQ
+    
+    style PG fill:#336791,color:#fff
+    style REDIS fill:#dc382d,color:#fff
+    style RMQ fill:#ff6600,color:#fff
+```
+
+**Eventos publicados:** `ExecutionStartedEvent`, `ExecutionCompletedEvent`, `ExecutionFailedEvent`  
+**Eventos consumidos:** `BudgetApprovedEvent`, `PaymentConfirmedEvent`
+
 ## 📁 Estrutura do Projeto
 
 ```
