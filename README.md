@@ -344,6 +344,78 @@ GET /health/ready    # Readiness (PostgreSQL + Redis + RabbitMQ)
 GET /health/live     # Liveness
 ```
 
+## 📊 Observabilidade
+
+O serviço possui integração completa com **OpenTelemetry** e **Serilog** para observabilidade:
+
+### OpenTelemetry (Traces + Metrics)
+
+```mermaid
+graph LR
+    subgraph "Execution Service"
+        A[HTTP Request] --> B[AspNetCore Instrumentation]
+        B --> C[SQL Instrumentation]
+        C --> D[Redis Instrumentation]
+        D --> E[HttpClient Instrumentation]
+    end
+    
+    E --> F[OTLP Exporter]
+    F --> G[New Relic]
+```
+
+**Instrumentações:**
+- `AspNetCore` - Traces de requisições HTTP
+- `SqlClient` - Traces de queries PostgreSQL
+- `StackExchangeRedis` - Traces de operações Redis
+- `HttpClient` - Traces de chamadas externas
+
+**Métricas:**
+- Runtime (.NET metrics)
+- Process (CPU, Memory)
+- ASP.NET Core (requests, latência)
+
+### Serilog (Logs Estruturados)
+
+```json
+{
+  "Timestamp": "2025-12-22T00:00:00Z",
+  "Level": "Information",
+  "MessageTemplate": "Execution {ExecutionCode} started",
+  "Properties": {
+    "ExecutionCode": "EXE-2025-001",
+    "TechnicianId": "guid-123",
+    "CorrelationId": "abc-123",
+    "ServiceName": "execution-service"
+  }
+}
+```
+
+### Configuração
+
+```bash
+# Variáveis de ambiente para New Relic
+NEW_RELIC_LICENSE_KEY=your-license-key
+
+# Ou via appsettings.json
+{
+  "OpenTelemetry": {
+    "Exporter": "otlp",
+    "NewRelic": {
+      "LicenseKey": "your-license-key"
+    }
+  }
+}
+```
+
+### Dashboards New Relic
+
+| Dashboard | Descrição |
+|-----------|-----------|
+| Visão Geral | Métricas agregadas dos 3 microsserviços |
+| Execution Service | Métricas específicas deste serviço |
+| Métricas de Negócio | Execuções, fila, técnicos |
+| Infraestrutura | Redis, Saga Pattern |
+
 ---
 
 **Autor:** Rafael Henrique Barbosa Pereira (RM366243)  
