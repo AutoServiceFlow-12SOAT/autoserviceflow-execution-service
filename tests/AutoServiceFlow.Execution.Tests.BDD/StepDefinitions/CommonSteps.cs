@@ -29,25 +29,11 @@ public class CommonSteps
         BddTestAuthHandler.CurrentRole = null;
     }
 
-    [Then(@"a resposta deve ter status code (.*)")]
+    [Then(@"a resposta deve ter status code (\d+)")]
     public void EntaoARespostaDeveTerStatusCode(int statusCode)
     {
         var response = _scenarioContext.Get<HttpResponseMessage>("Response");
         ((int)response.StatusCode).Should().Be(statusCode);
-    }
-
-    [Then(@"a resposta deve ter status code 201")]
-    public void EntaoARespostaDeveTerStatusCode201()
-    {
-        var response = _scenarioContext.Get<HttpResponseMessage>("Response");
-        response.StatusCode.Should().Be(HttpStatusCode.Created);
-    }
-
-    [Then(@"a resposta deve ter status code 200")]
-    public void EntaoARespostaDeveTerStatusCode200()
-    {
-        var response = _scenarioContext.Get<HttpResponseMessage>("Response");
-        response.StatusCode.Should().Be(HttpStatusCode.OK);
     }
 
     protected HttpClient GetClient()
