@@ -24,8 +24,8 @@ namespace AutoServiceFlow.Execution.Tests.BDD.Features
         
         private static string[] featureTags = ((string[])(null));
         
-        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("pt-BR"), "Features", "Gerenciamento de Execuções", "  Como um técnico ou administrador\n  Eu quero gerenciar a execução das ordens de " +
-                "serviço\n  Para controlar o progresso dos reparos", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
+        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("pt-BR"), "Features", "Gerenciamento de Execuções", "  Como um técnico ou administrador\n  Eu quero gerenciar execuções de serviços\n  P" +
+                "ara controlar a execução dos reparos", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
         private global::Xunit.Abstractions.ITestOutputHelper _testOutputHelper;
         
@@ -104,18 +104,9 @@ namespace AutoServiceFlow.Execution.Tests.BDD.Features
             await testRunner.CollectScenarioErrorsAsync();
         }
         
-        public virtual async global::System.Threading.Tasks.Task FeatureBackgroundAsync()
-        {
-#line 7
-  #line hidden
-#line 8
-    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Technician\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-        }
-        
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Execucao.feature.ndjson", 8);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Execucao.feature.ndjson", 4);
         }
         
         async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.InitializeAsync()
@@ -143,18 +134,18 @@ namespace AutoServiceFlow.Execution.Tests.BDD.Features
             await this.TestTearDownAsync();
         }
         
-        [global::Xunit.SkippableFactAttribute(DisplayName="Criar uma nova execução")]
+        [global::Xunit.SkippableFactAttribute(DisplayName="Listar execuções com paginação")]
         [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Execuções")]
-        [global::Xunit.TraitAttribute("Description", "Criar uma nova execução")]
-        public async global::System.Threading.Tasks.Task CriarUmaNovaExecucao()
+        [global::Xunit.TraitAttribute("Description", "Listar execuções com paginação")]
+        public async global::System.Threading.Tasks.Task ListarExecucoesComPaginacao()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "0";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Criar uma nova execução", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Listar execuções com paginação", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 10
+#line 7
   this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -164,43 +155,31 @@ namespace AutoServiceFlow.Execution.Tests.BDD.Features
             else
             {
                 await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
+#line 8
+    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Admin\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
 #line hidden
-#line 11
-    await testRunner.GivenAsync("que existe um técnico disponível", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
+#line 9
+    await testRunner.WhenAsync("eu listo as execuções com paginação", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
 #line hidden
-#line 12
-    await testRunner.AndAsync("que existe uma estação de trabalho disponível", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-#line 13
-    await testRunner.WhenAsync("eu crio uma nova execução para a ordem \"ORD-001\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 14
-    await testRunner.ThenAsync("a resposta deve ter status code 201", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 15
-    await testRunner.AndAsync("a execução deve ser criada com status \"Queued\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-#line 16
-    await testRunner.AndAsync("um evento \"ExecutionStarted\" deve ser publicado", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
+#line 10
+    await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
-        [global::Xunit.SkippableFactAttribute(DisplayName="Listar todas as execuções")]
+        [global::Xunit.SkippableFactAttribute(DisplayName="Listar técnicos com paginação")]
         [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Execuções")]
-        [global::Xunit.TraitAttribute("Description", "Listar todas as execuções")]
-        public async global::System.Threading.Tasks.Task ListarTodasAsExecucoes()
+        [global::Xunit.TraitAttribute("Description", "Listar técnicos com paginação")]
+        public async global::System.Threading.Tasks.Task ListarTecnicosComPaginacao()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "1";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Listar todas as execuções", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Listar técnicos com paginação", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 18
+#line 12
   this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -210,186 +189,14 @@ namespace AutoServiceFlow.Execution.Tests.BDD.Features
             else
             {
                 await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
+#line 13
+    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Admin\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
 #line hidden
-#line 19
-    await testRunner.GivenAsync("que existem execuções cadastradas", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
+#line 14
+    await testRunner.WhenAsync("eu listo os técnicos com paginação", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
 #line hidden
-#line 20
-    await testRunner.WhenAsync("eu listo todas as execuções", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 21
+#line 15
     await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 22
-    await testRunner.AndAsync("a lista de execuções não deve estar vazia", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [global::Xunit.SkippableFactAttribute(DisplayName="Buscar execução por ID")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Execuções")]
-        [global::Xunit.TraitAttribute("Description", "Buscar execução por ID")]
-        public async global::System.Threading.Tasks.Task BuscarExecucaoPorID()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "2";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Buscar execução por ID", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 24
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 25
-    await testRunner.GivenAsync("que existe uma execução cadastrada", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 26
-    await testRunner.WhenAsync("eu busco a execução pelo seu ID", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 27
-    await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 28
-    await testRunner.AndAsync("os dados da execução devem ser retornados", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [global::Xunit.SkippableFactAttribute(DisplayName="Atualizar progresso da execução")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Execuções")]
-        [global::Xunit.TraitAttribute("Description", "Atualizar progresso da execução")]
-        public async global::System.Threading.Tasks.Task AtualizarProgressoDaExecucao()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "3";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Atualizar progresso da execução", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 30
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 31
-    await testRunner.GivenAsync("que existe uma execução em andamento", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 32
-    await testRunner.WhenAsync("eu atualizo o progresso para 50%", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 33
-    await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 34
-    await testRunner.AndAsync("a execução deve ter progresso de 50%", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [global::Xunit.SkippableFactAttribute(DisplayName="Concluir uma execução")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Execuções")]
-        [global::Xunit.TraitAttribute("Description", "Concluir uma execução")]
-        public async global::System.Threading.Tasks.Task ConcluirUmaExecucao()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "4";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Concluir uma execução", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 36
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 37
-    await testRunner.GivenAsync("que existe uma execução em andamento com 100% de progresso", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 38
-    await testRunner.WhenAsync("eu concluo a execução", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 39
-    await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 40
-    await testRunner.AndAsync("a execução deve ter status \"Completed\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-#line 41
-    await testRunner.AndAsync("um evento \"ExecutionCompleted\" deve ser publicado", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [global::Xunit.SkippableFactAttribute(DisplayName="Atribuir técnico a uma execução")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Execuções")]
-        [global::Xunit.TraitAttribute("Description", "Atribuir técnico a uma execução")]
-        public async global::System.Threading.Tasks.Task AtribuirTecnicoAUmaExecucao()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "5";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Atribuir técnico a uma execução", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 43
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 7
-  await this.FeatureBackgroundAsync();
-#line hidden
-#line 44
-    await testRunner.GivenAsync("que existe uma execução na fila", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 45
-    await testRunner.AndAsync("que existe um técnico disponível", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
-#line hidden
-#line 46
-    await testRunner.WhenAsync("eu atribuo o técnico à execução", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 47
-    await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-#line 48
-    await testRunner.AndAsync("a execução deve ter o técnico atribuído", ((string)(null)), ((global::Reqnroll.Table)(null)), "E ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

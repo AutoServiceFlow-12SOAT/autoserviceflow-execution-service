@@ -41,6 +41,11 @@ public class TestHooks
     [BeforeScenario]
     public void BeforeScenario(ScenarioContext scenarioContext)
     {
+        // Reset authentication state before each scenario
+        BddTestAuthHandler.IsAuthenticated = true;
+        BddTestAuthHandler.CurrentRole = "Admin";
+        BddTestAuthHandler.CurrentUserId = "test-user-id";
+
         scenarioContext["HttpClient"] = _client;
         scenarioContext["Factory"] = _factory;
     }
@@ -79,9 +84,31 @@ public class BddWebApplicationFactory : WebApplicationFactory<Program>
             services.RemoveAll<IPublishEndpoint>();
             services.AddSingleton(Substitute.For<IPublishEndpoint>());
 
-            // Authentication
-            services.AddAuthentication("TestScheme")
-                .AddScheme<AuthenticationSchemeOptions, BddTestAuthHandler>("TestScheme", options => { });
+            // Remove all authentication-related services
+            var authDescriptors = services
+                .Where(d => d.ServiceType.FullName?.Contains("Authentication") == true ||
+                           d.ServiceType.FullName?.Contains("JwtBearer") == true)
+                .ToList();
+            foreach (var descriptor in authDescriptors)
+            {
+                services.Remove(descriptor);
+            }
+
+            services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = "TestScheme";
+                options.DefaultChallengeScheme = "TestScheme";
+                options.DefaultScheme = "TestScheme";
+            })
+            .AddScheme<AuthenticationSchemeOptions, BddTestAuthHandler>("TestScheme", options => { });
+
+            var authzDescriptors = services
+                .Where(d => d.ServiceType.FullName?.Contains("Authorization") == true)
+                .ToList();
+            foreach (var descriptor in authzDescriptors)
+            {
+                services.Remove(descriptor);
+            }
 
             services.AddAuthorization(options =>
             {
