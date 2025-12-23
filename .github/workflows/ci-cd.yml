@@ -122,8 +122,9 @@ jobs:
 
       - name: Prepare build context
         run: |
-          mkdir -p build-context
-          cp -r . build-context/autoserviceflow-execution-service
+          mkdir -p build-context/autoserviceflow-execution-service
+          # Copy all files except build-context itself
+          find . -maxdepth 1 ! -name 'build-context' ! -name '.' -exec cp -r {} build-context/autoserviceflow-execution-service/ \;
           mv build-context/autoserviceflow-execution-service/autoserviceflow-contracts build-context/
           
       - name: Build and push Docker image
