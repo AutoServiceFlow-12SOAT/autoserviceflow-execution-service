@@ -18,6 +18,7 @@ public class CommonSteps
     [Given(@"que eu sou um usuário autenticado com role ""(.*)""")]
     public void DadoQueEuSouUmUsuarioAutenticadoComRole(string role)
     {
+        BddTestAuthHandler.Reset();
         BddTestAuthHandler.IsAuthenticated = true;
         BddTestAuthHandler.CurrentRole = role;
     }
@@ -25,6 +26,7 @@ public class CommonSteps
     [Given(@"que eu não estou autenticado")]
     public void DadoQueEuNaoEstouAutenticado()
     {
+        BddTestAuthHandler.Reset();
         BddTestAuthHandler.IsAuthenticated = false;
         BddTestAuthHandler.CurrentRole = null;
     }

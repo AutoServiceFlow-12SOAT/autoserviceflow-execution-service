@@ -17,22 +17,22 @@ namespace AutoServiceFlow.Execution.Tests.BDD.Features
     
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Reqnroll", "3.0.0.0")]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    public partial class ValidacoesDeTecnicoFeature : object, global::Xunit.IClassFixture<ValidacoesDeTecnicoFeature.FixtureData>, global::Xunit.IAsyncLifetime
+    public partial class GerenciamentoDeTecnicosFeature : object, global::Xunit.IClassFixture<GerenciamentoDeTecnicosFeature.FixtureData>, global::Xunit.IAsyncLifetime
     {
         
         private global::Reqnroll.ITestRunner testRunner;
         
         private static string[] featureTags = ((string[])(null));
         
-        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("pt-BR"), "Features", "Validações de Técnico", "  Como um administrador\n  Eu quero que as validações de técnico funcionem correta" +
-                "mente\n  Para garantir dados consistentes", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
+        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("pt-BR"), "Features", "Gerenciamento de Técnicos", "  Como um administrador\n  Eu quero gerenciar técnicos\n  Para controlar a equipe d" +
+                "e trabalho", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
         private global::Xunit.Abstractions.ITestOutputHelper _testOutputHelper;
         
 #line 1 "Tecnico.feature"
 #line hidden
         
-        public ValidacoesDeTecnicoFeature(ValidacoesDeTecnicoFeature.FixtureData fixtureData, global::Xunit.Abstractions.ITestOutputHelper testOutputHelper)
+        public GerenciamentoDeTecnicosFeature(GerenciamentoDeTecnicosFeature.FixtureData fixtureData, global::Xunit.Abstractions.ITestOutputHelper testOutputHelper)
         {
             this._testOutputHelper = testOutputHelper;
         }
@@ -104,9 +104,18 @@ namespace AutoServiceFlow.Execution.Tests.BDD.Features
             await testRunner.CollectScenarioErrorsAsync();
         }
         
+        public virtual async global::System.Threading.Tasks.Task FeatureBackgroundAsync()
+        {
+#line 7
+  #line hidden
+#line 8
+    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Admin\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
+#line hidden
+        }
+        
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Tecnico.feature.ndjson", 4);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Tecnico.feature.ndjson", 5);
         }
         
         async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.InitializeAsync()
@@ -134,52 +143,18 @@ namespace AutoServiceFlow.Execution.Tests.BDD.Features
             await this.TestTearDownAsync();
         }
         
-        [global::Xunit.SkippableFactAttribute(DisplayName="Usuário não autenticado não pode acessar técnicos")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Validações de Técnico")]
-        [global::Xunit.TraitAttribute("Description", "Usuário não autenticado não pode acessar técnicos")]
-        public async global::System.Threading.Tasks.Task UsuarioNaoAutenticadoNaoPodeAcessarTecnicos()
-        {
-            string[] tagsOfScenario = ((string[])(null));
-            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "0";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Usuário não autenticado não pode acessar técnicos", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
-            string[] tagsOfRule = ((string[])(null));
-            global::Reqnroll.RuleInfo ruleInfo = null;
-#line 7
-  this.ScenarioInitialize(scenarioInfo, ruleInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                await testRunner.SkipScenarioAsync();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 8
-    await testRunner.GivenAsync("que eu não estou autenticado", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
-#line hidden
-#line 9
-    await testRunner.WhenAsync("eu tento listar todos os técnicos", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
-#line hidden
-#line 10
-    await testRunner.ThenAsync("a resposta deve ter status code 401", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
         [global::Xunit.SkippableFactAttribute(DisplayName="Listar técnicos com paginação")]
-        [global::Xunit.TraitAttribute("FeatureTitle", "Validações de Técnico")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Técnicos")]
         [global::Xunit.TraitAttribute("Description", "Listar técnicos com paginação")]
         public async global::System.Threading.Tasks.Task ListarTecnicosComPaginacao()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "1";
+            string pickleIndex = "0";
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Listar técnicos com paginação", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 12
+#line 10
   this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -189,14 +164,91 @@ namespace AutoServiceFlow.Execution.Tests.BDD.Features
             else
             {
                 await this.ScenarioStartAsync();
-#line 13
-    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Admin\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
+#line 7
+  await this.FeatureBackgroundAsync();
 #line hidden
-#line 14
+#line 11
     await testRunner.WhenAsync("eu listo os técnicos com paginação", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
 #line hidden
-#line 15
+#line 12
     await testRunner.ThenAsync("a resposta deve ter status code 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::Xunit.SkippableFactAttribute(DisplayName="Criar um novo técnico")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Técnicos")]
+        [global::Xunit.TraitAttribute("Description", "Criar um novo técnico")]
+        public async global::System.Threading.Tasks.Task CriarUmNovoTecnico()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "1";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Criar um novo técnico", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 14
+  this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 7
+  await this.FeatureBackgroundAsync();
+#line hidden
+                global::Reqnroll.Table table2 = new global::Reqnroll.Table(new string[] {
+                            "Name",
+                            "Specialization"});
+                table2.AddRow(new string[] {
+                            "Carlos Mecânico",
+                            "Motor"});
+#line 15
+    await testRunner.WhenAsync("eu crio um técnico com os seguintes dados:", ((string)(null)), table2, "Quando ");
+#line hidden
+#line 18
+    await testRunner.ThenAsync("a resposta deve ter status code 201", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::Xunit.SkippableFactAttribute(DisplayName="Técnico comum não pode criar outros técnicos")]
+        [global::Xunit.TraitAttribute("FeatureTitle", "Gerenciamento de Técnicos")]
+        [global::Xunit.TraitAttribute("Description", "Técnico comum não pode criar outros técnicos")]
+        public async global::System.Threading.Tasks.Task TecnicoComumNaoPodeCriarOutrosTecnicos()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "2";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Técnico comum não pode criar outros técnicos", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 20
+  this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 7
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 21
+    await testRunner.GivenAsync("que eu sou um usuário autenticado com role \"Technician\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Dado ");
+#line hidden
+#line 22
+    await testRunner.WhenAsync("eu tento criar um técnico com nome \"Novo Técnico\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Quando ");
+#line hidden
+#line 23
+    await testRunner.ThenAsync("a resposta deve ter status code 403", ((string)(null)), ((global::Reqnroll.Table)(null)), "Então ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -209,12 +261,12 @@ namespace AutoServiceFlow.Execution.Tests.BDD.Features
             
             async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.InitializeAsync()
             {
-                await ValidacoesDeTecnicoFeature.FeatureSetupAsync();
+                await GerenciamentoDeTecnicosFeature.FeatureSetupAsync();
             }
             
             async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.DisposeAsync()
             {
-                await ValidacoesDeTecnicoFeature.FeatureTearDownAsync();
+                await GerenciamentoDeTecnicosFeature.FeatureTearDownAsync();
             }
         }
     }

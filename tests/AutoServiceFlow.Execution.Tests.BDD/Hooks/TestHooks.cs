@@ -126,6 +126,13 @@ public class BddTestAuthHandler : AuthenticationHandler<AuthenticationSchemeOpti
     public static string? CurrentUserId { get; set; } = "test-user-id";
     public static bool IsAuthenticated { get; set; } = true;
 
+    public static void Reset()
+    {
+        IsAuthenticated = true;
+        CurrentRole = "Admin";
+        CurrentUserId = "test-user-id";
+    }
+
     public BddTestAuthHandler(
         IOptionsMonitor<AuthenticationSchemeOptions> options,
         ILoggerFactory logger,
