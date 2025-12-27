@@ -1,5 +1,5 @@
 using AutoServiceFlow.Execution.Application.Common;
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Executions;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Executions;
 using AutoServiceFlow.Execution.Domain.Entities.ExecutionEntities;
 using AutoServiceFlow.Execution.Domain.Interfaces;
 using AutoServiceFlow.Execution.Domain.Interfaces.ExecutionInterfaces;
@@ -8,7 +8,7 @@ using AutoServiceFlow.Execution.Domain.Interfaces.WorkstationInterfaces;
 
 namespace AutoServiceFlow.Execution.Application.UseCases.Executions.Commands.Create;
 
-public class CreateExecutionHandler : ICommandHandler<CreateExecutionCommand, Result<ExecutionResponseDTO>>
+public class CreateExecutionHandler : ICommandHandler<CreateExecutionCommand, Result<ExecutionResponseDto>>
 {
     private readonly IExecutionRepository _executionRepository;
     private readonly IExecutionQueueService _queueService;
@@ -24,13 +24,13 @@ public class CreateExecutionHandler : ICommandHandler<CreateExecutionCommand, Re
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<ExecutionResponseDTO>> Handle(CreateExecutionCommand command, CancellationToken ct)
+    public async Task<Result<ExecutionResponseDto>> Handle(CreateExecutionCommand command, CancellationToken ct)
     {
         var req = command.Request;
 
         var existing = await _executionRepository.GetByOrderIdAsync(req.OrderId, ct);
         if (existing is not null)
-            return Result<ExecutionResponseDTO>.Failure("Já existe uma execução para esta ordem de serviço.");
+            return Result<ExecutionResponseDto>.Failure("Já existe uma execução para esta ordem de serviço.");
 
         var execution = ServiceExecution.Create(
             req.OrderId,
@@ -49,10 +49,10 @@ public class CreateExecutionHandler : ICommandHandler<CreateExecutionCommand, Re
 
         await _queueService.EnqueueAsync(execution.Id, execution.Priority, ct);
 
-        return Result<ExecutionResponseDTO>.Success(MapToResponse(execution));
+        return Result<ExecutionResponseDto>.Success(MapToResponse(execution));
     }
 
-    private static ExecutionResponseDTO MapToResponse(ServiceExecution e) => new(
+    private static ExecutionResponseDto MapToResponse(ServiceExecution e) => new(
         e.Id,
         e.Code.Value,
         e.OrderId,

@@ -1,4 +1,4 @@
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Executions;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Executions;
 using AutoServiceFlow.Execution.Application.UseCases.Executions.Commands.Create;
 using AutoServiceFlow.Execution.Application.UseCases.Executions.Validators;
 using FluentAssertions;
@@ -12,7 +12,7 @@ public class CreateExecutionValidatorTests
 
     private CreateExecutionCommand CreateValidCommand()
     {
-        return new CreateExecutionCommand(new CreateExecutionDTO(
+        return new CreateExecutionCommand(new CreateExecutionDto(
             Guid.NewGuid(), "OS-001",
             Guid.NewGuid(), "Cliente",
             Guid.NewGuid(), "Veículo",
@@ -32,7 +32,7 @@ public class CreateExecutionValidatorTests
     [Fact]
     public void Validate_WithEmptyOrderId_ShouldFail()
     {
-        var command = new CreateExecutionCommand(new CreateExecutionDTO(
+        var command = new CreateExecutionCommand(new CreateExecutionDto(
             Guid.Empty, "OS-001",
             Guid.NewGuid(), "Cliente",
             Guid.NewGuid(), "Veículo",
@@ -47,7 +47,7 @@ public class CreateExecutionValidatorTests
     [Fact]
     public void Validate_WithEmptyOrderCode_ShouldFail()
     {
-        var command = new CreateExecutionCommand(new CreateExecutionDTO(
+        var command = new CreateExecutionCommand(new CreateExecutionDto(
             Guid.NewGuid(), "",
             Guid.NewGuid(), "Cliente",
             Guid.NewGuid(), "Veículo",
@@ -62,7 +62,7 @@ public class CreateExecutionValidatorTests
     [Fact]
     public void Validate_WithOrderCodeTooLong_ShouldFail()
     {
-        var command = new CreateExecutionCommand(new CreateExecutionDTO(
+        var command = new CreateExecutionCommand(new CreateExecutionDto(
             Guid.NewGuid(), new string('A', 51),
             Guid.NewGuid(), "Cliente",
             Guid.NewGuid(), "Veículo",
@@ -77,7 +77,7 @@ public class CreateExecutionValidatorTests
     [Fact]
     public void Validate_WithEmptyClientId_ShouldFail()
     {
-        var command = new CreateExecutionCommand(new CreateExecutionDTO(
+        var command = new CreateExecutionCommand(new CreateExecutionDto(
             Guid.NewGuid(), "OS-001",
             Guid.Empty, "Cliente",
             Guid.NewGuid(), "Veículo",
@@ -92,7 +92,7 @@ public class CreateExecutionValidatorTests
     [Fact]
     public void Validate_WithEmptyClientName_ShouldFail()
     {
-        var command = new CreateExecutionCommand(new CreateExecutionDTO(
+        var command = new CreateExecutionCommand(new CreateExecutionDto(
             Guid.NewGuid(), "OS-001",
             Guid.NewGuid(), "",
             Guid.NewGuid(), "Veículo",
@@ -107,7 +107,7 @@ public class CreateExecutionValidatorTests
     [Fact]
     public void Validate_WithClientNameTooLong_ShouldFail()
     {
-        var command = new CreateExecutionCommand(new CreateExecutionDTO(
+        var command = new CreateExecutionCommand(new CreateExecutionDto(
             Guid.NewGuid(), "OS-001",
             Guid.NewGuid(), new string('A', 101),
             Guid.NewGuid(), "Veículo",
@@ -122,7 +122,7 @@ public class CreateExecutionValidatorTests
     [Fact]
     public void Validate_WithEmptyVehicleId_ShouldFail()
     {
-        var command = new CreateExecutionCommand(new CreateExecutionDTO(
+        var command = new CreateExecutionCommand(new CreateExecutionDto(
             Guid.NewGuid(), "OS-001",
             Guid.NewGuid(), "Cliente",
             Guid.Empty, "Veículo",
@@ -137,7 +137,7 @@ public class CreateExecutionValidatorTests
     [Fact]
     public void Validate_WithEmptyVehicleDescription_ShouldFail()
     {
-        var command = new CreateExecutionCommand(new CreateExecutionDTO(
+        var command = new CreateExecutionCommand(new CreateExecutionDto(
             Guid.NewGuid(), "OS-001",
             Guid.NewGuid(), "Cliente",
             Guid.NewGuid(), "",
@@ -152,7 +152,7 @@ public class CreateExecutionValidatorTests
     [Fact]
     public void Validate_WithEmptyBudgetId_ShouldFail()
     {
-        var command = new CreateExecutionCommand(new CreateExecutionDTO(
+        var command = new CreateExecutionCommand(new CreateExecutionDto(
             Guid.NewGuid(), "OS-001",
             Guid.NewGuid(), "Cliente",
             Guid.NewGuid(), "Veículo",
@@ -167,7 +167,7 @@ public class CreateExecutionValidatorTests
     [Fact]
     public void Validate_WithEmptyBudgetCode_ShouldFail()
     {
-        var command = new CreateExecutionCommand(new CreateExecutionDTO(
+        var command = new CreateExecutionCommand(new CreateExecutionDto(
             Guid.NewGuid(), "OS-001",
             Guid.NewGuid(), "Cliente",
             Guid.NewGuid(), "Veículo",
@@ -186,7 +186,7 @@ public class CreateExecutionValidatorTests
     [InlineData(10)]
     public void Validate_WithInvalidPriority_ShouldFail(int priority)
     {
-        var command = new CreateExecutionCommand(new CreateExecutionDTO(
+        var command = new CreateExecutionCommand(new CreateExecutionDto(
             Guid.NewGuid(), "OS-001",
             Guid.NewGuid(), "Cliente",
             Guid.NewGuid(), "Veículo",
@@ -204,7 +204,7 @@ public class CreateExecutionValidatorTests
     [InlineData(5)]
     public void Validate_WithValidPriority_ShouldPass(int priority)
     {
-        var command = new CreateExecutionCommand(new CreateExecutionDTO(
+        var command = new CreateExecutionCommand(new CreateExecutionDto(
             Guid.NewGuid(), "OS-001",
             Guid.NewGuid(), "Cliente",
             Guid.NewGuid(), "Veículo",

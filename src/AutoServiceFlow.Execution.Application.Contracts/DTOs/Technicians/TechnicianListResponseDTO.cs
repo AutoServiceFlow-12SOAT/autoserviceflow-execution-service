@@ -1,7 +1,7 @@
-namespace AutoServiceFlow.Execution.Application.Contracts.DTOs.Technicians;
+namespace AutoServiceFlow.Execution.Application.Contracts.Dtos.Technicians;
 
-public record TechnicianListResponseDTO(
-    IEnumerable<TechnicianListItemDTO> Items,
+public record TechnicianListResponseDto(
+    IEnumerable<TechnicianListItemDto> Items,
     int Page,
     int PageSize,
     int TotalCount,

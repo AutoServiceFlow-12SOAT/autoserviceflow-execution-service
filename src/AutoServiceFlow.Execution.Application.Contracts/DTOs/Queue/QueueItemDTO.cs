@@ -1,6 +1,6 @@
-namespace AutoServiceFlow.Execution.Application.Contracts.DTOs.Queue;
+namespace AutoServiceFlow.Execution.Application.Contracts.Dtos.Queue;
 
-public record QueueItemDTO(
+public record QueueItemDto(
     Guid ExecutionId,
     string ExecutionCode,
     string OrderCode,

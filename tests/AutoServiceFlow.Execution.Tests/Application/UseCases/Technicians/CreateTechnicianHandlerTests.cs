@@ -1,4 +1,4 @@
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Technicians;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Technicians;
 using AutoServiceFlow.Execution.Application.UseCases.Technicians.Commands.Create;
 using AutoServiceFlow.Execution.Domain.Entities.TechnicianEntities;
 using AutoServiceFlow.Execution.Domain.Interfaces;
@@ -26,7 +26,7 @@ public class CreateTechnicianHandlerTests
     [Fact]
     public async Task Handle_WithValidRequest_ShouldCreateTechnician()
     {
-        var request = new CreateTechnicianDTO("João Silva", "Motor");
+        var request = new CreateTechnicianDto("João Silva", "Motor");
 
         var result = await _handler.Handle(new CreateTechnicianCommand(request), CancellationToken.None);
 
@@ -43,7 +43,7 @@ public class CreateTechnicianHandlerTests
     [Fact]
     public async Task Handle_WithEmptyName_ShouldThrow()
     {
-        var request = new CreateTechnicianDTO("", "Motor");
+        var request = new CreateTechnicianDto("", "Motor");
 
         var act = async () => await _handler.Handle(new CreateTechnicianCommand(request), CancellationToken.None);
 

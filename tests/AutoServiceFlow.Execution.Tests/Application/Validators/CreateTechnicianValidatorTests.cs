@@ -1,4 +1,4 @@
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Technicians;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Technicians;
 using AutoServiceFlow.Execution.Application.UseCases.Technicians.Commands.Create;
 using AutoServiceFlow.Execution.Application.UseCases.Technicians.Validators;
 using FluentAssertions;
@@ -13,7 +13,7 @@ public class CreateTechnicianValidatorTests
     [Fact]
     public void Validate_WithValidRequest_ShouldPass()
     {
-        var command = new CreateTechnicianCommand(new CreateTechnicianDTO("Carlos Silva", "Mechanic"));
+        var command = new CreateTechnicianCommand(new CreateTechnicianDto("Carlos Silva", "Mechanic"));
 
         var result = _validator.TestValidate(command);
 
@@ -23,7 +23,7 @@ public class CreateTechnicianValidatorTests
     [Fact]
     public void Validate_WithEmptyName_ShouldFail()
     {
-        var command = new CreateTechnicianCommand(new CreateTechnicianDTO("", "Mechanic"));
+        var command = new CreateTechnicianCommand(new CreateTechnicianDto("", "Mechanic"));
 
         var result = _validator.TestValidate(command);
 
@@ -34,7 +34,7 @@ public class CreateTechnicianValidatorTests
     [Fact]
     public void Validate_WithNameTooShort_ShouldFail()
     {
-        var command = new CreateTechnicianCommand(new CreateTechnicianDTO("J", "Mechanic"));
+        var command = new CreateTechnicianCommand(new CreateTechnicianDto("J", "Mechanic"));
 
         var result = _validator.TestValidate(command);
 
@@ -45,7 +45,7 @@ public class CreateTechnicianValidatorTests
     [Fact]
     public void Validate_WithNameTooLong_ShouldFail()
     {
-        var command = new CreateTechnicianCommand(new CreateTechnicianDTO(new string('A', 101), "Mechanic"));
+        var command = new CreateTechnicianCommand(new CreateTechnicianDto(new string('A', 101), "Mechanic"));
 
         var result = _validator.TestValidate(command);
 
@@ -56,7 +56,7 @@ public class CreateTechnicianValidatorTests
     [Fact]
     public void Validate_WithNameAtMinLength_ShouldPass()
     {
-        var command = new CreateTechnicianCommand(new CreateTechnicianDTO("Jo", "Mechanic"));
+        var command = new CreateTechnicianCommand(new CreateTechnicianDto("Jo", "Mechanic"));
 
         var result = _validator.TestValidate(command);
 
@@ -66,7 +66,7 @@ public class CreateTechnicianValidatorTests
     [Fact]
     public void Validate_WithNameAtMaxLength_ShouldPass()
     {
-        var command = new CreateTechnicianCommand(new CreateTechnicianDTO(new string('A', 100), "Mechanic"));
+        var command = new CreateTechnicianCommand(new CreateTechnicianDto(new string('A', 100), "Mechanic"));
 
         var result = _validator.TestValidate(command);
 
@@ -76,7 +76,7 @@ public class CreateTechnicianValidatorTests
     [Fact]
     public void Validate_WithEmptySpecialization_ShouldFail()
     {
-        var command = new CreateTechnicianCommand(new CreateTechnicianDTO("Carlos Silva", ""));
+        var command = new CreateTechnicianCommand(new CreateTechnicianDto("Carlos Silva", ""));
 
         var result = _validator.TestValidate(command);
 
@@ -87,7 +87,7 @@ public class CreateTechnicianValidatorTests
     [Fact]
     public void Validate_WithSpecializationTooLong_ShouldFail()
     {
-        var command = new CreateTechnicianCommand(new CreateTechnicianDTO("Carlos Silva", new string('A', 101)));
+        var command = new CreateTechnicianCommand(new CreateTechnicianDto("Carlos Silva", new string('A', 101)));
 
         var result = _validator.TestValidate(command);
 
@@ -98,7 +98,7 @@ public class CreateTechnicianValidatorTests
     [Fact]
     public void Validate_WithSpecializationAtMaxLength_ShouldPass()
     {
-        var command = new CreateTechnicianCommand(new CreateTechnicianDTO("Carlos Silva", new string('A', 100)));
+        var command = new CreateTechnicianCommand(new CreateTechnicianDto("Carlos Silva", new string('A', 100)));
 
         var result = _validator.TestValidate(command);
 

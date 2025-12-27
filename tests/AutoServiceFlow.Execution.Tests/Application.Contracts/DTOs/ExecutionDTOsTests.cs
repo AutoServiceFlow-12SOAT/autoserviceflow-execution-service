@@ -1,18 +1,18 @@
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Executions;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Executions;
 using FluentAssertions;
 
-namespace AutoServiceFlow.Execution.Tests.Application.Contracts.DTOs;
+namespace AutoServiceFlow.Execution.Tests.Application.Contracts.Dtos;
 
-public class ExecutionDTOsTests
+public class ExecutionDtosTests
 {
     [Fact]
-    public void CreateExecutionDTO_ShouldBeCreatedCorrectly()
+    public void CreateExecutionDto_ShouldBeCreatedCorrectly()
     {
         var orderId = Guid.NewGuid();
         var clientId = Guid.NewGuid();
         var vehicleId = Guid.NewGuid();
         var budgetId = Guid.NewGuid();
-        var dto = new CreateExecutionDTO(orderId, "ORD-001", clientId, "Carlos Silva", vehicleId, "Honda Civic 2023", budgetId, "BUD-001", 2);
+        var dto = new CreateExecutionDto(orderId, "ORD-001", clientId, "Carlos Silva", vehicleId, "Honda Civic 2023", budgetId, "BUD-001", 2);
 
         dto.OrderId.Should().Be(orderId);
         dto.OrderCode.Should().Be("ORD-001");
@@ -26,71 +26,71 @@ public class ExecutionDTOsTests
     }
 
     [Fact]
-    public void CreateExecutionDTO_WithDefaultPriority_ShouldBe3()
+    public void CreateExecutionDto_WithDefaultPriority_ShouldBe3()
     {
         var orderId = Guid.NewGuid();
         var clientId = Guid.NewGuid();
         var vehicleId = Guid.NewGuid();
         var budgetId = Guid.NewGuid();
-        var dto = new CreateExecutionDTO(orderId, "ORD-001", clientId, "Carlos Silva", vehicleId, "Honda Civic 2023", budgetId, "BUD-001");
+        var dto = new CreateExecutionDto(orderId, "ORD-001", clientId, "Carlos Silva", vehicleId, "Honda Civic 2023", budgetId, "BUD-001");
 
         dto.Priority.Should().Be(3);
     }
 
     [Fact]
-    public void CreateExecutionDTO_WithSameValues_ShouldBeEqual()
+    public void CreateExecutionDto_WithSameValues_ShouldBeEqual()
     {
         var orderId = Guid.NewGuid();
         var clientId = Guid.NewGuid();
         var vehicleId = Guid.NewGuid();
         var budgetId = Guid.NewGuid();
-        var dto1 = new CreateExecutionDTO(orderId, "ORD-001", clientId, "Carlos Silva", vehicleId, "Honda Civic 2023", budgetId, "BUD-001", 2);
-        var dto2 = new CreateExecutionDTO(orderId, "ORD-001", clientId, "Carlos Silva", vehicleId, "Honda Civic 2023", budgetId, "BUD-001", 2);
+        var dto1 = new CreateExecutionDto(orderId, "ORD-001", clientId, "Carlos Silva", vehicleId, "Honda Civic 2023", budgetId, "BUD-001", 2);
+        var dto2 = new CreateExecutionDto(orderId, "ORD-001", clientId, "Carlos Silva", vehicleId, "Honda Civic 2023", budgetId, "BUD-001", 2);
 
         dto1.Should().Be(dto2);
     }
 
     [Fact]
-    public void AssignExecutionDTO_ShouldBeCreatedCorrectly()
+    public void AssignExecutionDto_ShouldBeCreatedCorrectly()
     {
         var technicianId = Guid.NewGuid();
         var workstationId = Guid.NewGuid();
-        var dto = new AssignExecutionDTO(technicianId, workstationId);
+        var dto = new AssignExecutionDto(technicianId, workstationId);
 
         dto.TechnicianId.Should().Be(technicianId);
         dto.WorkstationId.Should().Be(workstationId);
     }
 
     [Fact]
-    public void CompleteExecutionDTO_ShouldBeCreatedCorrectly()
+    public void CompleteExecutionDto_ShouldBeCreatedCorrectly()
     {
-        var dto = new CompleteExecutionDTO("All services completed successfully");
+        var dto = new CompleteExecutionDto("All services completed successfully");
 
         dto.FinalNotes.Should().Be("All services completed successfully");
     }
 
     [Fact]
-    public void CompleteExecutionDTO_WithDefaultNotes_ShouldBeNull()
+    public void CompleteExecutionDto_WithDefaultNotes_ShouldBeNull()
     {
-        var dto = new CompleteExecutionDTO();
+        var dto = new CompleteExecutionDto();
 
         dto.FinalNotes.Should().BeNull();
     }
 
     [Fact]
-    public void FailExecutionDTO_ShouldBeCreatedCorrectly()
+    public void FailExecutionDto_ShouldBeCreatedCorrectly()
     {
-        var dto = new FailExecutionDTO("Parts unavailable");
+        var dto = new FailExecutionDto("Parts unavailable");
 
         dto.Reason.Should().Be("Parts unavailable");
     }
 
     [Fact]
-    public void ExecutionListItemDTO_ShouldBeCreatedCorrectly()
+    public void ExecutionListItemDto_ShouldBeCreatedCorrectly()
     {
         var id = Guid.NewGuid();
         var createdAt = DateTime.UtcNow;
-        var dto = new ExecutionListItemDTO(
+        var dto = new ExecutionListItemDto(
             id, "EXE-001", "ORD-001", "Carlos Silva", "Honda Civic 2023",
             "Tech Name", "Workstation 1", "InProgress", 2, 50, createdAt, null);
 
@@ -108,14 +108,14 @@ public class ExecutionDTOsTests
     }
 
     [Fact]
-    public void ExecutionListResponseDTO_ShouldContainItems()
+    public void ExecutionListResponseDto_ShouldContainItems()
     {
-        var items = new List<ExecutionListItemDTO>
+        var items = new List<ExecutionListItemDto>
         {
             new(Guid.NewGuid(), "EXE-001", "ORD-001", "Carlos Silva", "Honda Civic 2023", null, null, "InProgress", 2, 50, DateTime.UtcNow, null),
             new(Guid.NewGuid(), "EXE-002", "ORD-002", "Maria Santos", "Toyota Corolla 2022", null, null, "Completed", 3, 100, DateTime.UtcNow, null)
         };
-        var dto = new ExecutionListResponseDTO(items, 1, 10, 2, 1);
+        var dto = new ExecutionListResponseDto(items, 1, 10, 2, 1);
 
         dto.Items.Should().HaveCount(2);
         dto.TotalCount.Should().Be(2);

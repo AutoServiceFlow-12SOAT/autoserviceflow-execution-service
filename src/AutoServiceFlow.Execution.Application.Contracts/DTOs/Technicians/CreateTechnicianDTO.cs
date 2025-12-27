@@ -1,6 +1,6 @@
-namespace AutoServiceFlow.Execution.Application.Contracts.DTOs.Technicians;
+namespace AutoServiceFlow.Execution.Application.Contracts.Dtos.Technicians;
 
-public record CreateTechnicianDTO(
+public record CreateTechnicianDto(
     string Name,
     string Specialization
 );

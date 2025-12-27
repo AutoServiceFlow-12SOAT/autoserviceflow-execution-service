@@ -1,4 +1,4 @@
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Technicians;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Technicians;
 using AutoServiceFlow.Execution.Application.UseCases.Technicians.Commands.Create;
 using AutoServiceFlow.Execution.Application.UseCases.Technicians.Queries.List;
 using MediatR;
@@ -20,7 +20,7 @@ public static class TechnicianEndpoints
         })
         .RequireAuthorization("TechnicianOrAdmin");
 
-        group.MapPost("", async (CreateTechnicianDTO request, IMediator mediator) =>
+        group.MapPost("", async (CreateTechnicianDto request, IMediator mediator) =>
         {
             var result = await mediator.Send(new CreateTechnicianCommand(request));
             return result.IsSuccess

@@ -1,12 +1,12 @@
 using AutoServiceFlow.Execution.Application.Common;
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Executions;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Executions;
 using AutoServiceFlow.Execution.Domain.Entities.ExecutionEntities;
 using AutoServiceFlow.Execution.Domain.Interfaces;
 using AutoServiceFlow.Execution.Domain.Interfaces.ExecutionInterfaces;
 
 namespace AutoServiceFlow.Execution.Application.UseCases.Executions.Commands.StartRepair;
 
-public class StartRepairHandler : ICommandHandler<StartRepairCommand, Result<ExecutionResponseDTO>>
+public class StartRepairHandler : ICommandHandler<StartRepairCommand, Result<ExecutionResponseDto>>
 {
     private readonly IExecutionRepository _executionRepository;
     private readonly IUnitOfWork _unitOfWork;
@@ -17,11 +17,11 @@ public class StartRepairHandler : ICommandHandler<StartRepairCommand, Result<Exe
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<ExecutionResponseDTO>> Handle(StartRepairCommand command, CancellationToken ct)
+    public async Task<Result<ExecutionResponseDto>> Handle(StartRepairCommand command, CancellationToken ct)
     {
         var execution = await _executionRepository.GetByIdAsync(command.ExecutionId, ct);
         if (execution is null)
-            return Result<ExecutionResponseDTO>.Failure("Execução não encontrada.");
+            return Result<ExecutionResponseDto>.Failure("Execução não encontrada.");
 
         try
         {
@@ -32,16 +32,16 @@ public class StartRepairHandler : ICommandHandler<StartRepairCommand, Result<Exe
         }
         catch (InvalidOperationException ex)
         {
-            return Result<ExecutionResponseDTO>.Failure(ex.Message);
+            return Result<ExecutionResponseDto>.Failure(ex.Message);
         }
 
         _executionRepository.Update(execution);
         await _unitOfWork.SaveChangesAsync(ct);
 
-        return Result<ExecutionResponseDTO>.Success(MapToResponse(execution));
+        return Result<ExecutionResponseDto>.Success(MapToResponse(execution));
     }
 
-    private static ExecutionResponseDTO MapToResponse(ServiceExecution e) => new(
+    private static ExecutionResponseDto MapToResponse(ServiceExecution e) => new(
         e.Id,
         e.Code.Value,
         e.OrderId,

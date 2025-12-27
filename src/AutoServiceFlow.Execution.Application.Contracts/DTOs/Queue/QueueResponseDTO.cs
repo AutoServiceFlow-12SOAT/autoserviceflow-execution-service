@@ -1,7 +1,7 @@
-namespace AutoServiceFlow.Execution.Application.Contracts.DTOs.Queue;
+namespace AutoServiceFlow.Execution.Application.Contracts.Dtos.Queue;
 
-public record QueueResponseDTO(
-    IEnumerable<QueueItemDTO> Items,
+public record QueueResponseDto(
+    IEnumerable<QueueItemDto> Items,
     int TotalCount
 );
 

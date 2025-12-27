@@ -1,5 +1,5 @@
 using AutoServiceFlow.Execution.Application.Common;
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Executions;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Executions;
 using AutoServiceFlow.Execution.Domain.Entities.ExecutionEntities;
 using AutoServiceFlow.Execution.Domain.Interfaces;
 using AutoServiceFlow.Execution.Domain.Interfaces.ExecutionInterfaces;
@@ -8,7 +8,7 @@ using AutoServiceFlow.Execution.Domain.Interfaces.WorkstationInterfaces;
 
 namespace AutoServiceFlow.Execution.Application.UseCases.Executions.Queries.List;
 
-public class ListExecutionsHandler : IQueryHandler<ListExecutionsQuery, ExecutionListResponseDTO>
+public class ListExecutionsHandler : IQueryHandler<ListExecutionsQuery, ExecutionListResponseDto>
 {
     private readonly IExecutionRepository _executionRepository;
 
@@ -17,17 +17,17 @@ public class ListExecutionsHandler : IQueryHandler<ListExecutionsQuery, Executio
         _executionRepository = executionRepository;
     }
 
-    public async Task<ExecutionListResponseDTO> Handle(ListExecutionsQuery query, CancellationToken ct)
+    public async Task<ExecutionListResponseDto> Handle(ListExecutionsQuery query, CancellationToken ct)
     {
         var (items, totalCount) = await _executionRepository.GetPagedAsync(query.Page, query.PageSize, query.Status, ct);
 
         var dtos = items.Select(MapToListItem).ToList();
         var totalPages = (int)Math.Ceiling(totalCount / (double)query.PageSize);
 
-        return new ExecutionListResponseDTO(dtos, query.Page, query.PageSize, totalCount, totalPages);
+        return new ExecutionListResponseDto(dtos, query.Page, query.PageSize, totalCount, totalPages);
     }
 
-    private static ExecutionListItemDTO MapToListItem(ServiceExecution e) => new(
+    private static ExecutionListItemDto MapToListItem(ServiceExecution e) => new(
         e.Id,
         e.Code.Value,
         e.OrderCode,

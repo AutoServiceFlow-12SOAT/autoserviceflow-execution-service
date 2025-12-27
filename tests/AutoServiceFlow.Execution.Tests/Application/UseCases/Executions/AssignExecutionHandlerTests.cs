@@ -1,4 +1,4 @@
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Executions;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Executions;
 using AutoServiceFlow.Execution.Application.UseCases.Executions.Commands.Assign;
 using AutoServiceFlow.Execution.Domain.Entities.ExecutionEntities;
 using AutoServiceFlow.Execution.Domain.Entities.TechnicianEntities;
@@ -47,7 +47,7 @@ public class AssignExecutionHandlerTests
         _technicianRepository.GetByIdAsync(technician.Id, Arg.Any<CancellationToken>()).Returns(technician);
         _workstationRepository.GetByIdAsync(workstation.Id, Arg.Any<CancellationToken>()).Returns(workstation);
 
-        var request = new AssignExecutionDTO(technician.Id, workstation.Id);
+        var request = new AssignExecutionDto(technician.Id, workstation.Id);
         var result = await _handler.Handle(new AssignExecutionCommand(execution.Id, request), CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
@@ -60,7 +60,7 @@ public class AssignExecutionHandlerTests
         _executionRepository.GetByIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>())
             .Returns((ServiceExecution?)null);
 
-        var request = new AssignExecutionDTO(Guid.NewGuid(), Guid.NewGuid());
+        var request = new AssignExecutionDto(Guid.NewGuid(), Guid.NewGuid());
         var result = await _handler.Handle(new AssignExecutionCommand(Guid.NewGuid(), request), CancellationToken.None);
 
         result.IsSuccess.Should().BeFalse();
@@ -75,7 +75,7 @@ public class AssignExecutionHandlerTests
         _technicianRepository.GetByIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>())
             .Returns((Technician?)null);
 
-        var request = new AssignExecutionDTO(Guid.NewGuid(), Guid.NewGuid());
+        var request = new AssignExecutionDto(Guid.NewGuid(), Guid.NewGuid());
         var result = await _handler.Handle(new AssignExecutionCommand(execution.Id, request), CancellationToken.None);
 
         result.IsSuccess.Should().BeFalse();
@@ -93,7 +93,7 @@ public class AssignExecutionHandlerTests
         _workstationRepository.GetByIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>())
             .Returns((Workstation?)null);
 
-        var request = new AssignExecutionDTO(technician.Id, Guid.NewGuid());
+        var request = new AssignExecutionDto(technician.Id, Guid.NewGuid());
         var result = await _handler.Handle(new AssignExecutionCommand(execution.Id, request), CancellationToken.None);
 
         result.IsSuccess.Should().BeFalse();

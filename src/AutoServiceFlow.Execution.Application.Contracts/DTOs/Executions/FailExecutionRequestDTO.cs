@@ -1,4 +1,4 @@
-namespace AutoServiceFlow.Execution.Application.Contracts.DTOs.Executions;
+namespace AutoServiceFlow.Execution.Application.Contracts.Dtos.Executions;
 
-public record FailExecutionRequestDTO(string Reason);
+public record FailExecutionRequestDto(string Reason);
 

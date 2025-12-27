@@ -1,4 +1,4 @@
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Workstations;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Workstations;
 using AutoServiceFlow.Execution.Application.UseCases.Workstations.Commands.Create;
 using AutoServiceFlow.Execution.Application.UseCases.Workstations.Queries.List;
 using MediatR;
@@ -20,7 +20,7 @@ public static class WorkstationEndpoints
         })
         .RequireAuthorization("TechnicianOrAdmin");
 
-        group.MapPost("", async (CreateWorkstationDTO request, IMediator mediator) =>
+        group.MapPost("", async (CreateWorkstationDto request, IMediator mediator) =>
         {
             var result = await mediator.Send(new CreateWorkstationCommand(request));
             return result.IsSuccess

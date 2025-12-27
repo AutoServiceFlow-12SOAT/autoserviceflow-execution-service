@@ -1,30 +1,30 @@
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Technicians;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Technicians;
 using FluentAssertions;
 
-namespace AutoServiceFlow.Execution.Tests.Application.Contracts.DTOs;
+namespace AutoServiceFlow.Execution.Tests.Application.Contracts.Dtos;
 
-public class TechnicianDTOsTests
+public class TechnicianDtosTests
 {
     [Fact]
-    public void CreateTechnicianDTO_ShouldBeCreatedCorrectly()
+    public void CreateTechnicianDto_ShouldBeCreatedCorrectly()
     {
-        var dto = new CreateTechnicianDTO("Roberto Souza", "Engine Specialist");
+        var dto = new CreateTechnicianDto("Roberto Souza", "Engine Specialist");
 
         dto.Name.Should().Be("Roberto Souza");
         dto.Specialization.Should().Be("Engine Specialist");
     }
 
     [Fact]
-    public void CreateTechnicianDTO_WithSameValues_ShouldBeEqual()
+    public void CreateTechnicianDto_WithSameValues_ShouldBeEqual()
     {
-        var dto1 = new CreateTechnicianDTO("Roberto Souza", "Engine Specialist");
-        var dto2 = new CreateTechnicianDTO("Roberto Souza", "Engine Specialist");
+        var dto1 = new CreateTechnicianDto("Roberto Souza", "Engine Specialist");
+        var dto2 = new CreateTechnicianDto("Roberto Souza", "Engine Specialist");
 
         dto1.Should().Be(dto2);
     }
 
     [Fact]
-    public void TechnicianResponseDTO_ShouldBeCreatedCorrectly()
+    public void TechnicianResponseDto_ShouldBeCreatedCorrectly()
     {
         var id = Guid.NewGuid();
         var executionId = Guid.NewGuid();
@@ -32,7 +32,7 @@ public class TechnicianDTOsTests
         var createdAt = DateTime.UtcNow;
         var lastActivity = DateTime.UtcNow.AddMinutes(-30);
         
-        var dto = new TechnicianResponseDTO(
+        var dto = new TechnicianResponseDto(
             id, "Roberto Souza", "Engine Specialist", "Available",
             executionId, workstationId, true, createdAt, lastActivity);
 
@@ -48,11 +48,11 @@ public class TechnicianDTOsTests
     }
 
     [Fact]
-    public void TechnicianListItemDTO_ShouldBeCreatedCorrectly()
+    public void TechnicianListItemDto_ShouldBeCreatedCorrectly()
     {
         var id = Guid.NewGuid();
         var lastActivity = DateTime.UtcNow.AddHours(-1);
-        var dto = new TechnicianListItemDTO(id, "Roberto Souza", "Engine Specialist", "Available", true, lastActivity);
+        var dto = new TechnicianListItemDto(id, "Roberto Souza", "Engine Specialist", "Available", true, lastActivity);
 
         dto.Id.Should().Be(id);
         dto.Name.Should().Be("Roberto Souza");
@@ -63,14 +63,14 @@ public class TechnicianDTOsTests
     }
 
     [Fact]
-    public void TechnicianListResponseDTO_ShouldContainItems()
+    public void TechnicianListResponseDto_ShouldContainItems()
     {
-        var items = new List<TechnicianListItemDTO>
+        var items = new List<TechnicianListItemDto>
         {
             new(Guid.NewGuid(), "Roberto Souza", "Engine Specialist", "Available", true, DateTime.UtcNow),
             new(Guid.NewGuid(), "Fernanda Lima", "Electrical Systems", "Busy", true, DateTime.UtcNow)
         };
-        var dto = new TechnicianListResponseDTO(items, 1, 10, 2, 1);
+        var dto = new TechnicianListResponseDto(items, 1, 10, 2, 1);
 
         dto.Items.Should().HaveCount(2);
         dto.TotalCount.Should().Be(2);

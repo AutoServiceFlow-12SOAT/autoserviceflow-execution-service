@@ -1,4 +1,4 @@
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Workstations;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Workstations;
 using AutoServiceFlow.Execution.Application.UseCases.Workstations.Commands.Create;
 using AutoServiceFlow.Execution.Domain.Entities.WorkstationEntities;
 using AutoServiceFlow.Execution.Domain.Interfaces;
@@ -26,7 +26,7 @@ public class CreateWorkstationHandlerTests
     [Fact]
     public async Task Handle_WithValidRequest_ShouldCreateWorkstation()
     {
-        var request = new CreateWorkstationDTO("Box 01", "Elevador hidráulico");
+        var request = new CreateWorkstationDto("Box 01", "Elevador hidráulico");
 
         var result = await _handler.Handle(new CreateWorkstationCommand(request), CancellationToken.None);
 
@@ -43,7 +43,7 @@ public class CreateWorkstationHandlerTests
     [Fact]
     public async Task Handle_WithEmptyName_ShouldThrow()
     {
-        var request = new CreateWorkstationDTO("", "Descrição");
+        var request = new CreateWorkstationDto("", "Descrição");
 
         var act = async () => await _handler.Handle(new CreateWorkstationCommand(request), CancellationToken.None);
 

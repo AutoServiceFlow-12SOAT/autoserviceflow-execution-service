@@ -1,5 +1,5 @@
 using AutoServiceFlow.Execution.Application.Common;
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Executions;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Executions;
 using AutoServiceFlow.Execution.Application.UseCases.Executions.Commands.Create;
 using AutoServiceFlow.Execution.Domain.Entities.ExecutionEntities;
 using AutoServiceFlow.Execution.Domain.Interfaces;
@@ -29,7 +29,7 @@ public class CreateExecutionHandlerTests
     [Fact]
     public async Task Handle_WithValidRequest_ShouldCreateExecution()
     {
-        var request = new CreateExecutionDTO(
+        var request = new CreateExecutionDto(
             Guid.NewGuid(), "OS-001",
             Guid.NewGuid(), "Cliente Teste",
             Guid.NewGuid(), "Veículo Teste",
@@ -52,7 +52,7 @@ public class CreateExecutionHandlerTests
     [Fact]
     public async Task Handle_WhenOrderAlreadyExists_ShouldReturnFailure()
     {
-        var request = new CreateExecutionDTO(
+        var request = new CreateExecutionDto(
             Guid.NewGuid(), "OS-001",
             Guid.NewGuid(), "Cliente",
             Guid.NewGuid(), "Veículo",

@@ -1,4 +1,4 @@
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Executions;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Executions;
 using AutoServiceFlow.Execution.Application.UseCases.Executions.Commands.Assign;
 using AutoServiceFlow.Execution.Application.UseCases.Executions.Commands.Complete;
 using AutoServiceFlow.Execution.Application.UseCases.Executions.Commands.Create;
@@ -34,7 +34,7 @@ public static class ExecutionEndpoints
         })
         .RequireAuthorization("Authenticated");
 
-        group.MapPost("", async (CreateExecutionDTO request, IMediator mediator) =>
+        group.MapPost("", async (CreateExecutionDto request, IMediator mediator) =>
         {
             var result = await mediator.Send(new CreateExecutionCommand(request));
             return result.IsSuccess
@@ -43,7 +43,7 @@ public static class ExecutionEndpoints
         })
         .RequireAuthorization("TechnicianOrAdmin");
 
-        group.MapPost("{id:guid}/assign", async (Guid id, AssignExecutionDTO request, IMediator mediator) =>
+        group.MapPost("{id:guid}/assign", async (Guid id, AssignExecutionDto request, IMediator mediator) =>
         {
             var result = await mediator.Send(new AssignExecutionCommand(id, request));
             return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
@@ -57,21 +57,21 @@ public static class ExecutionEndpoints
         })
         .RequireAuthorization("TechnicianOrAdmin");
 
-        group.MapPost("{id:guid}/start-repair", async (Guid id, StartRepairDTO? request, IMediator mediator) =>
+        group.MapPost("{id:guid}/start-repair", async (Guid id, StartRepairDto? request, IMediator mediator) =>
         {
             var result = await mediator.Send(new StartRepairCommand(id, request?.DiagnosticNotes));
             return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
         })
         .RequireAuthorization("TechnicianOrAdmin");
 
-        group.MapPost("{id:guid}/complete", async (Guid id, CompleteExecutionDTO request, IMediator mediator) =>
+        group.MapPost("{id:guid}/complete", async (Guid id, CompleteExecutionDto request, IMediator mediator) =>
         {
             var result = await mediator.Send(new CompleteExecutionCommand(id, request));
             return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });
         })
         .RequireAuthorization("TechnicianOrAdmin");
 
-        group.MapPost("{id:guid}/fail", async (Guid id, FailExecutionRequestDTO request, IMediator mediator) =>
+        group.MapPost("{id:guid}/fail", async (Guid id, FailExecutionRequestDto request, IMediator mediator) =>
         {
             var result = await mediator.Send(new FailExecutionCommand(id, request));
             return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(new { error = result.Error });

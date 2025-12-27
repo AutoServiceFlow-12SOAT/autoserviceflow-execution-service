@@ -1,7 +1,7 @@
 using AutoServiceFlow.Execution.Application.Common;
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Workstations;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Workstations;
 
 namespace AutoServiceFlow.Execution.Application.UseCases.Workstations.Commands.Create;
 
-public record CreateWorkstationCommand(CreateWorkstationDTO Request) : ICommand<Result<WorkstationResponseDTO>>;
+public record CreateWorkstationCommand(CreateWorkstationDto Request) : ICommand<Result<WorkstationResponseDto>>;
 

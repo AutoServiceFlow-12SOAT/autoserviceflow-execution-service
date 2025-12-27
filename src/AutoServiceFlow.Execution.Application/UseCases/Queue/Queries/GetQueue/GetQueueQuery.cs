@@ -1,7 +1,7 @@
 using AutoServiceFlow.Execution.Application.Common;
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Queue;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Queue;
 
 namespace AutoServiceFlow.Execution.Application.UseCases.Queue.Queries.GetQueue;
 
-public record GetQueueQuery(int Limit = 50) : IQuery<QueueResponseDTO>;
+public record GetQueueQuery(int Limit = 50) : IQuery<QueueResponseDto>;
 

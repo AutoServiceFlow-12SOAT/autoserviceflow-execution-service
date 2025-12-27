@@ -1,6 +1,6 @@
-namespace AutoServiceFlow.Execution.Application.Contracts.DTOs.Workstations;
+namespace AutoServiceFlow.Execution.Application.Contracts.Dtos.Workstations;
 
-public record WorkstationResponseDTO(
+public record WorkstationResponseDto(
     Guid Id,
     string Name,
     string Description,

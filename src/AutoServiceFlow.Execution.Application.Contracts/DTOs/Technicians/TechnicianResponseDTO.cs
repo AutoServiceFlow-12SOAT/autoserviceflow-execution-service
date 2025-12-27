@@ -1,6 +1,6 @@
-namespace AutoServiceFlow.Execution.Application.Contracts.DTOs.Technicians;
+namespace AutoServiceFlow.Execution.Application.Contracts.Dtos.Technicians;
 
-public record TechnicianResponseDTO(
+public record TechnicianResponseDto(
     Guid Id,
     string Name,
     string Specialization,

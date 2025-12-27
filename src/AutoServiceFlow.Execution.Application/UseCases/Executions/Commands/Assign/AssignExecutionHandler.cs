@@ -1,5 +1,5 @@
 using AutoServiceFlow.Execution.Application.Common;
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Executions;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Executions;
 using AutoServiceFlow.Execution.Domain.Entities.ExecutionEntities;
 using AutoServiceFlow.Execution.Domain.Interfaces;
 using AutoServiceFlow.Execution.Domain.Interfaces.ExecutionInterfaces;
@@ -8,7 +8,7 @@ using AutoServiceFlow.Execution.Domain.Interfaces.WorkstationInterfaces;
 
 namespace AutoServiceFlow.Execution.Application.UseCases.Executions.Commands.Assign;
 
-public class AssignExecutionHandler : ICommandHandler<AssignExecutionCommand, Result<ExecutionResponseDTO>>
+public class AssignExecutionHandler : ICommandHandler<AssignExecutionCommand, Result<ExecutionResponseDto>>
 {
     private readonly IExecutionRepository _executionRepository;
     private readonly ITechnicianRepository _technicianRepository;
@@ -30,19 +30,19 @@ public class AssignExecutionHandler : ICommandHandler<AssignExecutionCommand, Re
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<ExecutionResponseDTO>> Handle(AssignExecutionCommand command, CancellationToken ct)
+    public async Task<Result<ExecutionResponseDto>> Handle(AssignExecutionCommand command, CancellationToken ct)
     {
         var execution = await _executionRepository.GetByIdAsync(command.ExecutionId, ct);
         if (execution is null)
-            return Result<ExecutionResponseDTO>.Failure("Execução não encontrada.");
+            return Result<ExecutionResponseDto>.Failure("Execução não encontrada.");
 
         var technician = await _technicianRepository.GetByIdAsync(command.Request.TechnicianId, ct);
         if (technician is null)
-            return Result<ExecutionResponseDTO>.Failure("Técnico não encontrado.");
+            return Result<ExecutionResponseDto>.Failure("Técnico não encontrado.");
 
         var workstation = await _workstationRepository.GetByIdAsync(command.Request.WorkstationId, ct);
         if (workstation is null)
-            return Result<ExecutionResponseDTO>.Failure("Estação de trabalho não encontrada.");
+            return Result<ExecutionResponseDto>.Failure("Estação de trabalho não encontrada.");
 
         execution.AssignTo(technician.Id, technician.Name.Value, workstation.Id, workstation.Name.Value);
         technician.AssignToExecution(execution.Id, workstation.Id);
@@ -55,10 +55,10 @@ public class AssignExecutionHandler : ICommandHandler<AssignExecutionCommand, Re
         await _unitOfWork.SaveChangesAsync(ct);
         await _queueService.RemoveAsync(execution.Id, ct);
 
-        return Result<ExecutionResponseDTO>.Success(MapToResponse(execution));
+        return Result<ExecutionResponseDto>.Success(MapToResponse(execution));
     }
 
-    private static ExecutionResponseDTO MapToResponse(ServiceExecution e) => new(
+    private static ExecutionResponseDto MapToResponse(ServiceExecution e) => new(
         e.Id,
         e.Code.Value,
         e.OrderId,

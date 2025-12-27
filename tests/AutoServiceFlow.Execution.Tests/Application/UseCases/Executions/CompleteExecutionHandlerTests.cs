@@ -1,4 +1,4 @@
-using AutoServiceFlow.Execution.Application.Contracts.DTOs.Executions;
+using AutoServiceFlow.Execution.Application.Contracts.Dtos.Executions;
 using AutoServiceFlow.Execution.Application.UseCases.Executions.Commands.Complete;
 using AutoServiceFlow.Execution.Domain.Entities.ExecutionEntities;
 using AutoServiceFlow.Execution.Domain.Entities.TechnicianEntities;
@@ -50,7 +50,7 @@ public class CompleteExecutionHandlerTests
         _technicianRepository.GetByIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(technician);
         _workstationRepository.GetByIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(workstation);
 
-        var request = new CompleteExecutionDTO("Serviço finalizado com sucesso");
+        var request = new CompleteExecutionDto("Serviço finalizado com sucesso");
         var result = await _handler.Handle(new CompleteExecutionCommand(execution.Id, request), CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
@@ -64,7 +64,7 @@ public class CompleteExecutionHandlerTests
         _executionRepository.GetByIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>())
             .Returns((ServiceExecution?)null);
 
-        var request = new CompleteExecutionDTO("Notas");
+        var request = new CompleteExecutionDto("Notas");
         var result = await _handler.Handle(new CompleteExecutionCommand(Guid.NewGuid(), request), CancellationToken.None);
 
         result.IsSuccess.Should().BeFalse();
@@ -82,7 +82,7 @@ public class CompleteExecutionHandlerTests
 
         _executionRepository.GetByIdAsync(execution.Id, Arg.Any<CancellationToken>()).Returns(execution);
 
-        var request = new CompleteExecutionDTO("Notas");
+        var request = new CompleteExecutionDto("Notas");
         var result = await _handler.Handle(new CompleteExecutionCommand(execution.Id, request), CancellationToken.None);
 
         result.IsSuccess.Should().BeFalse();

@@ -1,7 +1,7 @@
-namespace AutoServiceFlow.Execution.Application.Contracts.DTOs.Executions;
+namespace AutoServiceFlow.Execution.Application.Contracts.Dtos.Executions;
 
-public record ExecutionListResponseDTO(
-    IEnumerable<ExecutionListItemDTO> Items,
+public record ExecutionListResponseDto(
+    IEnumerable<ExecutionListItemDto> Items,
     int Page,
     int PageSize,
     int TotalCount,
