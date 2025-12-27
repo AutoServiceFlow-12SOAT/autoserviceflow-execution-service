@@ -1,7 +1,13 @@
-# 🔧 AutoServiceFlow - Execution Service
+# AutoServiceFlow - Execution Service
 
 > **Microsserviço de Execução de Serviços**  
 > Tech Challenge FIAP - Fase 4 | Pós-Tech Software Architecture
+
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=AutoServiceFlow-12SOAT_autoserviceflow-execution-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=AutoServiceFlow-12SOAT_autoserviceflow-execution-service)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=AutoServiceFlow-12SOAT_autoserviceflow-execution-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=AutoServiceFlow-12SOAT_autoserviceflow-execution-service)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=AutoServiceFlow-12SOAT_autoserviceflow-execution-service&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=AutoServiceFlow-12SOAT_autoserviceflow-execution-service)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=AutoServiceFlow-12SOAT_autoserviceflow-execution-service&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=AutoServiceFlow-12SOAT_autoserviceflow-execution-service)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=AutoServiceFlow-12SOAT_autoserviceflow-execution-service&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=AutoServiceFlow-12SOAT_autoserviceflow-execution-service)
 
 ## 📋 Descrição
 
