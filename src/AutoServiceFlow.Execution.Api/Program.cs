@@ -1,6 +1,7 @@
 using AutoServiceFlow.Execution.Api.Configurations;
 using AutoServiceFlow.Execution.Api.ExceptionHandlers;
 using AutoServiceFlow.Execution.Api.Services;
+using AutoServiceFlow.Execution.Api.Swagger;
 using AutoServiceFlow.Execution.Application;
 using AutoServiceFlow.Execution.Infrastructure;
 using AutoServiceFlow.Execution.Infrastructure.Persistence.EFCore.Context;
@@ -30,17 +31,19 @@ if (!string.IsNullOrEmpty(pgConnString)) healthChecks.AddNpgSql(pgConnString);
 if (!string.IsNullOrEmpty(redisConnString)) healthChecks.AddRedis(redisConnString);
 
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(c =>
-{
-    c.SwaggerDoc("v1", new() { Title = "Execution Service API", Version = "v1" });
-});
+builder.Services.AddSwaggerServices();
 
 var app = builder.Build();
 
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Execution Service v1");
+    c.RoutePrefix = "swagger";
+});
+
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
     await DatabaseSeeder.SeedAsync(app.Services);
 }
 
