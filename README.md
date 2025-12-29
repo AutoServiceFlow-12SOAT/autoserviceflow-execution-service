@@ -3,6 +3,12 @@
 > **Microsserviço de Execução de Serviços**  
 > Tech Challenge FIAP - Fase 4 | Pós-Tech Software Architecture
 
+[![.NET 9.0](https://img.shields.io/badge/.NET-9.0-512BD4)](https://dotnet.microsoft.com/)
+[![Docker](https://img.shields.io/badge/Docker-Container-2496ED)](https://www.docker.com/)
+[![Clean Architecture](https://img.shields.io/badge/Architecture-Clean-00ADD8)](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1)](https://www.postgresql.org/)
+[![Redis](https://img.shields.io/badge/Redis-7.0-DC382D)](https://redis.io/)
+
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=AutoServiceFlow-12SOAT_autoserviceflow-execution-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=AutoServiceFlow-12SOAT_autoserviceflow-execution-service)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=AutoServiceFlow-12SOAT_autoserviceflow-execution-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=AutoServiceFlow-12SOAT_autoserviceflow-execution-service)
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=AutoServiceFlow-12SOAT_autoserviceflow-execution-service&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=AutoServiceFlow-12SOAT_autoserviceflow-execution-service)
